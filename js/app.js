@@ -4,19 +4,22 @@ import { openEditor } from './editor.js';
 
 /* ---------- icons ---------- */
 const I = {
-  merge: 'M4 3h7v7H4zM13 14h7v7h-7zM14 6h3v5M10 18H7v-5', split: 'M6 3h12v6M6 3v6M6 15v6h12v-6M3 12h3M9 12h2M14 12h2M19 12h2', organise: 'M4 4h6v7H4zM14 4h6v7h-6zM4 15h6v5H4zM14 15h6v5h-6z', rotate: 'M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5',
-  'jpg-to-pdf': 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01', 'word-to-pdf': 'M6 3h9l4 4v14H6zM9 11l1.5 6 1.5-4 1.5 4 1.500-6', 'excel-to-pdf': 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16', 'pdf-to-word': 'M6 3h9l4 4v14H6zM9 11l1.500 6 1.500-4 1.500 4 1.500-6',
-  'pdf-to-excel': 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16', 'pdf-to-powerpoint': 'M3 4h18v12H3zM12 16v4M8 20h8M8 8h5M8 12h8', 'pdf-to-jpg': 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01', 'pdf-to-text': 'M5 6h14M5 10h14M5 14h14M5 18h8', 'scan-to-text': 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 10h8M8 14h5',
+  merge: 'M4 3h7v7H4zM13 14h7v7h-7zM14 6h3v5M10 18H7v-5', 'split': 'M8.500 6a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM8.500 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM8 7.500L20 18M8 16.500L20 6', organise: 'M4 4h6v7H4zM14 4h6v7h-6zM4 15h6v5H4zM14 15h6v5h-6z', rotate: 'M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5',
+  'jpg-to-pdf': 'M13 8V3H3v18h10v-5M14 12h7M18 9l3 3-3 3M5.500 16L8 12.500l2.500 3.500M8 8h.01', 'word-to-pdf': 'M13 8V3H3v18h10v-5M14 12h7M18 9l3 3-3 3M5 9l1.500 6L8 11l1.500 4L11 9', 'excel-to-pdf': 'M13 8V3H3v18h10v-5M14 12h7M18 9l3 3-3 3M6 9l4 6M10 9l-4 6', 'pdf-to-word': 'M11 8V3h10v18H11v-5M3 12h7M7 9l3 3-3 3M13 9l1.500 6L16 11l1.500 4L19 9',
+  'pdf-to-excel': 'M11 8V3h10v18H11v-5M3 12h7M7 9l3 3-3 3M14 9l4 6M18 9l-4 6', 'pdf-to-powerpoint': 'M11 8V3h10v18H11v-5M3 12h7M7 9l3 3-3 3M14.500 15V9h1.700a1.800 1.800 0 0 1 0 3.600h-1.700', 'pdf-to-jpg': 'M11 8V3h10v18H11v-5M3 12h7M7 9l3 3-3 3M13.500 16l2.500-3.500 2.500 3.500M16 8h.01', 'pdf-to-text': 'M11 8V3h10v18H11v-5M3 12h7M7 9l3 3-3 3M14 9h4M16 9v6', 'scan-to-text': 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 10h8M8 14h5',
   edit: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', sign: 'M3 17c3 0 4-11 7-11s-2 11 1 11 2-5 4-5 0 4 2 4h4M3 21h18', 'page-numbers': 'M6 3h12v18H6zM11 16l1.500-1v4', watermark: 'M12 3c4 5 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2-6 6-11z', redact: 'M4 5h16M4 19h10M4 9h16v6H4z',
   protect: 'M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2', unlock: 'M5 11h14v10H5zM8 11V8a4 4 0 0 1 7.500-2M12 15v2', compress: 'M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3M4 12h16', repair: 'M14 6a4 4 0 0 1 5-3l-3 3 2 2 3-3a4 4 0 0 1-5 5L8 18a2 2 0 0 1-3-3z',
   text: 'M5 6V4h14v2M12 4v16M9 20h6', date: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', tick: 'M5 13l4 4L19 7', close: 'M6 6l12 12M18 6L6 18', highlight: 'M5 20h14M8 15l-1-3 8-8 4 4-8 8z', cover: 'M4 6h16v12H4z', undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4', bin: 'M5 7h14M10 4h4M7 7l1 13h8l1-13',
-  up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', plus: 'M12 5v14M5 12h14', save: 'M12 4v11M7 11l5 5 5-5M5 20h14', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
+  search: 'M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.500 15.500L20 20', shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4', offline: 'M4 4l16 16M4 11a12 12 0 0 1 5-2.800M13 8a12 12 0 0 1 7 3M8 15a6 6 0 0 1 5-1.500M12 19h.01', person: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM5 20a7 7 0 0 1 14 0',
+  upload: 'M12 16V4M7 9l5-5 5 5M4 15v5h16v-5', file: 'M6 3h8l5 5v13H6zM14 3v5h5', back: 'M11 6l-6 6 6 6M5 12h14',
+  picture: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01', up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', plus: 'M12 5v14M5 12h14', save: 'M12 4v11M7 11l5 5 5-5M5 20h14', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
 };
 function icon(name) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ic'); p.setAttribute('d', I[name] || I.edit); s.append(p); return s;
 }
 
+const tile = name => el('span', { class: 'tile' }, icon(name));
 const main = document.getElementById('main');
 let carried = [], cleanup = [], visit = 0;
 const onLeave = fn => cleanup.push(fn);
@@ -77,26 +80,31 @@ function home() {
   document.title = 'LipatPDF: free PDF tools that run on your device';
   const input = el('input', { type: 'file', id: 'any', multiple: true, class: 'sr', accept: '.pdf,.docx,.xlsx,.xls,.xlsm,.csv,.ods,image/*' });
   const offer = el('div', { class: 'offer', 'aria-live': 'polite' });
-  const sheet = el('div', { class: 'paper' }, el('div', { class: 'paper-in' }, el('label', { class: 'main big', htmlFor: 'any' }, 'Choose files'), input, el('p', {}, 'or drop them here. PDF, Word, Excel or pictures.'), offer));
+  const sheet = el('div', { class: 'drop' }, tile('upload'), el('label', { class: 'main big', htmlFor: 'any' }, 'Choose files'), input, el('p', {}, 'or drop them here. PDF, Word, Excel or pictures.'), offer);
   const take = files => {
     const kinds = new Set(files.map(kindOf)), fits = TOOLS.filter(t => files.every(f => fitsTool(f, t)) && (t.multi || files.length === 1) && (!t.min || files.length >= t.min));
     carried = files; offer.replaceChildren();
     if (!fits.length) { offer.append(el('p', { class: 'error' }, kinds.has('other') ? 'That file type is not supported. Use PDF, Word (.docx), Excel or pictures.' : 'No tool takes that mix of files. Choose one type, or use Merge.')); return; }
-    offer.append(el('p', { class: 'got' }, files.length === 1 ? files[0].name : plural(files.length, 'file'), '. What next?'), el('div', { class: 'chips' }, fits.map(t => el('a', { href: '#' + t.id, onclick: () => { keep = true; } }, t.name))));
+    offer.append(el('p', { class: 'got' }, files.length === 1 ? files[0].name : plural(files.length, 'file'), '. What next?'), el('div', { class: 'chips' }, fits.map(t => el('a', { href: '#' + t.id, onclick: () => { keep = true; } }, icon(t.id), t.name))));
   };
-  const find = el('input', { type: 'search', id: 'find', placeholder: 'Find a tool, like “sign” or “smaller”', oninput: () => filter() });
+  const find = el('input', { type: 'search', id: 'find', placeholder: 'Find a tool, like “sign”', oninput: () => { cat = ''; filter(); } });
+  let cat = '';
   const none = el('p', { class: 'none', hidden: true }, 'No tool matches that. Try another word.');
-  const groups = GROUPS.map(([id, name]) => el('section', { class: 'group' }, el('h2', {}, name), el('ul', {}, TOOLS.filter(t => t.group === id).map(t => {
-    const li = el('li', {}, el('a', { href: '#' + t.id }, icon(t.id), el('span', {}, el('b', {}, t.name), el('small', {}, t.desc)))); li.dataset.q = `${t.name} ${t.desc} ${t.words}`.toLowerCase(); return li;
+  const groups = GROUPS.map(([id, name]) => el('section', { class: 'group', id: 'g-' + id }, el('h2', {}, name), el('ul', {}, TOOLS.filter(t => t.group === id).map(t => {
+    const li = el('li', {}, el('a', { href: '#' + t.id }, tile(t.id), el('span', {}, el('b', {}, t.name), el('small', {}, t.desc)))); li.dataset.q = `${t.name} ${t.desc} ${t.words}`.toLowerCase(); return li;
   }))));
+  const tabs = el('div', { class: 'tabs', role: 'group', 'aria-label': 'Show' }, [['', 'All tools'], ...GROUPS].map(([id, name]) => { const b = el('button', { type: 'button', onclick: () => { cat = id; find.value = ''; filter(); } }, name); b.dataset.cat = id; b.setAttribute('aria-pressed', !id); return b; }));
+  const facts = [['shield', 'Files stay on your device'], ['offline', 'Works without internet'], ['person', 'Free, no account needed']];
   const filter = () => {
+    for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.cat === cat);
     const q = find.value.trim().toLowerCase().split(/\s+/); let any = false;
-    for (const g of groups) { let n = 0; for (const li of g.querySelectorAll('li')) { li.hidden = !q.every(w => li.dataset.q.includes(w)); n += !li.hidden; } g.hidden = !n; any ||= n > 0; }
+    for (const g of groups) { let n = 0; for (const li of g.querySelectorAll('li')) { li.hidden = !q.every(w => li.dataset.q.includes(w)); n += !li.hidden; } g.hidden = !n || !!cat && g.id !== 'g-' + cat; any ||= !g.hidden; }
     none.hidden = any;
   };
   main.replaceChildren(
-    el('section', { class: 'hero' }, el('div', { class: 'wrap' }, el('div', { class: 'say' }, el('h1', {}, 'PDF tools that never upload your files'), el('p', {}, 'Merge, convert, sign and shrink PDFs right here in your browser. It is free, needs no account, and keeps working without internet once it has loaded.')), sheet)),
-    el('section', { class: 'wrap tools', id: 'tools' }, el('div', { class: 'find' }, el('label', { class: 'sr', htmlFor: 'find' }, 'Find a tool'), find), ...groups, none));
+    el('section', { class: 'hero' }, el('div', { class: 'wrap' }, el('div', { class: 'say' }, el('h1', {}, 'PDF tools that never upload your files'), el('p', {}, 'Merge, convert, sign and shrink PDFs right in your browser.')), sheet)),
+    el('ul', { class: 'facts' }, facts.map(([i, t]) => el('li', {}, icon(i), t))),
+    el('section', { class: 'wrap tools', id: 'tools' }, el('div', { class: 'find' }, el('label', { class: 'sr', htmlFor: 'find' }, 'Find a tool'), icon('search'), find), tabs, ...groups, none));
   dropArea(sheet, input, take);
 }
 let keep = false;
@@ -123,8 +131,8 @@ function toolPage(tool) {
   const error = el('p', { class: 'error', role: 'alert' }), stageBox = el('div', { class: 'stage' });
   const kinds = [/\.pdf/.test(tool.accept) && 'PDF', /\.docx/.test(tool.accept) && 'Word', /\.xlsx/.test(tool.accept) && 'Excel', /image\//.test(tool.accept) && 'picture'].filter(Boolean);
   const noun = kinds.length > 1 ? 'files' : tool.multi ? `${kinds[0] === 'picture' ? 'pictures' : kinds[0] + ' files'}` : `a ${kinds[0]}`;
-  const sheet = el('div', { class: 'paper' }, el('div', { class: 'paper-in' }, el('label', { class: 'main big', htmlFor: 'files' }, `Choose ${noun}`), input, el('p', {}, `or drop ${tool.multi ? 'them' : 'it'} here`)));
-  main.replaceChildren(el('section', { class: 'wrap tool' }, el('div', { class: 'tool-head' }, icon(tool.id), el('div', {}, el('h1', {}, tool.name), el('p', {}, tool.desc + '.'))), sheet, error, stageBox));
+  const sheet = el('div', { class: 'drop' }, tile('upload'), el('label', { class: 'main big', htmlFor: 'files' }, `Choose ${noun}`), input, el('p', {}, `or drop ${tool.multi ? 'them' : 'it'} here`));
+  main.replaceChildren(el('section', { class: 'wrap tool' }, el('a', { class: 'back', href: '#tools' }, icon('back'), 'All tools'), el('div', { class: 'tool-head' }, tile(tool.id), el('div', {}, el('h1', {}, tool.name), el('p', {}, tool.desc + '.'))), sheet, error, stageBox));
   const fail = e => { if (!gone()) error.textContent = friendly(e); };
   onLeave(() => view?.close?.());
 
@@ -167,7 +175,7 @@ function toolPage(tool) {
       if (!files.length) return restart();
       list.replaceChildren(...files.map((f, i) => {
         const shift = d => { files.splice(i + d, 0, files.splice(i, 1)[0]); draw([i + d, d]); };
-        const row = el('li', { draggable: !!tool.sort && files.length > 1 }, el('span', { class: 'fname' }, el('b', {}, f.name), el('small', {}, [f.pages && plural(f.pages, 'page'), size(f.file.size)].filter(Boolean).join(', '))),
+        const row = el('li', { draggable: !!tool.sort && files.length > 1 }, icon('file'), el('span', { class: 'fname' }, el('b', {}, f.name), el('small', {}, [f.pages && plural(f.pages, 'page'), size(f.file.size)].filter(Boolean).join(', '))),
           tool.sort && files.length > 1 && [el('button', { type: 'button', class: 'mini', disabled: !i, 'aria-label': `Move ${f.name} up`, onclick: () => shift(-1) }, icon('up')), el('button', { type: 'button', class: 'mini', disabled: i === files.length - 1, 'aria-label': `Move ${f.name} down`, onclick: () => shift(1) }, icon('down'))],
           el('button', { type: 'button', class: 'mini', 'aria-label': `Remove ${f.name}`, onclick: () => { files.splice(i, 1); draw(); changed(); } }, icon('close')));
         row.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', i); e.dataTransfer.effectAllowed = 'move'; });
@@ -225,9 +233,9 @@ function toolPage(tool) {
     const nexts = TOOLS.filter(t => t.id !== tool.id && !['unlock', 'repair'].includes(t.id) && (t.multi || same.length === 1) && (!t.min || same.length >= t.min) && same.every(f => fitsTool(f, t)));
     const box = el('div', { class: 'done' }, title, ...notes.map(n => el('p', {}, n)),
       outs.length === 1 ? el('a', { class: 'main big', href: link(outs[0]), download: outs[0].name }, icon('save'), `Download ${outs[0].name} (${size(outs[0].blob.size)})`) : all,
-      outs.length > 1 && el('ul', { class: 'files' }, outs.map(o => el('li', {}, el('span', { class: 'fname' }, el('b', {}, o.name), el('small', {}, size(o.blob.size))), el('a', { class: 'mini', href: link(o), download: o.name, 'aria-label': `Download ${o.name}` }, icon('save'))))),
+      outs.length > 1 && el('ul', { class: 'files' }, outs.map(o => el('li', {}, icon('file'), el('span', { class: 'fname' }, el('b', {}, o.name), el('small', {}, size(o.blob.size))), el('a', { class: 'mini', href: link(o), download: o.name, 'aria-label': `Download ${o.name}` }, icon('save'))))),
       el('div', { class: 'row' }, el('button', { type: 'button', class: 'plain', onclick: () => { box.remove(); kids.forEach(k => k.hidden = false); } }, 'Change something'), el('button', { type: 'button', class: 'plain', onclick: restart }, 'Start again')),
-      nexts.length > 0 && el('div', { class: 'next' }, el('h3', {}, 'Use the result in another tool'), el('div', { class: 'chips' }, nexts.map(t => el('a', { href: '#' + t.id, onclick: () => { carried = same; keep = true; } }, t.name)))));
+      nexts.length > 0 && el('div', { class: 'next' }, el('h3', {}, 'Use the result in another tool'), el('div', { class: 'chips' }, nexts.map(t => el('a', { href: '#' + t.id, onclick: () => { carried = same; keep = true; } }, icon(t.id), t.name)))));
     stageBox.append(box); title.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' });
   }
   if (carried.length) { const c = carried; carried = []; take(c); }

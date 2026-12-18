@@ -27,7 +27,7 @@ export async function openEditor(root, f, mode, { icon, fail }) {
   } });
   if (mode === 'sign') bar.append(button('sign', 'Signature', 'sign', () => signature ? toggle('sign')() : signDialog()), button(null, 'New signature', 'edit', () => signDialog()));
   if (mode !== 'redact') bar.append(button('text', 'Text', 'text', toggle('text')), button('date', 'Date', 'date', toggle('date')), button('tick', 'Tick', 'tick', toggle('tick')));
-  if (mode === 'edit') bar.append(button('cross', 'Cross', 'close', toggle('cross')), button('highlight', 'Highlight', 'highlight', toggle('highlight')), button('cover', 'White out', 'cover', toggle('cover')), button(null, 'Picture', 'jpg-to-pdf', () => pic.click()), pic);
+  if (mode === 'edit') bar.append(button('cross', 'Cross', 'close', toggle('cross')), button('highlight', 'Highlight', 'highlight', toggle('highlight')), button('cover', 'White out', 'cover', toggle('cover')), button(null, 'Picture', 'picture', () => pic.click()), pic);
   if (mode === 'redact') bar.append(button('redact', 'Black out', 'redact', toggle('redact')));
   const ink = el('input', { type: 'color', value: colour, 'aria-label': 'Colour', oninput: () => { colour = ink.value; if (selected && 'color' in selected) { selected.color = colour; draw(selected); } }, onpointerdown: () => selected && snap() });
   const pt = el('input', { type: 'number', min: 5, max: 144, value: size, 'aria-label': 'Text size', onchange: () => { size = Math.min(144, Math.max(5, +pt.value || 14)); pt.value = size; if (selected?.size) { snap(); selected.size = size; draw(selected); } } });

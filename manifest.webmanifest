@@ -1,0 +1,1 @@
+{ "name": "LipatPDF", "short_name": "LipatPDF", "description": "PDF tools that run on your device", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffd23f", "theme_color": "#ffd23f", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
